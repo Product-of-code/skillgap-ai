@@ -1,94 +1,108 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SkillGap / Studio 6.4</title><style>
-*{box-sizing:border-box}body{margin:0;background:#080e1c;color:#e5edf9;font:15px system-ui;line-height:1.5}main{max-width:1200px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25334a;padding-bottom:20px}.brand{font-weight:800;letter-spacing:3px;color:#77f3cf}small,.muted{color:#a3b3cc}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-2px;margin:22px 0 0}h2,h3{margin:0 0 12px}.layout{display:grid;grid-template-columns:255px 1fr;gap:18px;margin-top:24px}.panel{background:#111c30;border:1px solid #293a53;border-radius:16px;padding:22px;margin-bottom:16px}.topics button{display:block;width:100%;text-align:left;margin:8px 0}.active{outline:2px solid #77f3cf}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#0b1425;border:1px solid #293a53;border-radius:12px;padding:14px}.stat b{display:block;color:#77f3cf;font-size:26px}.tag{display:inline-block;background:#24344d;color:#bce5ff;border-radius:20px;padding:5px 10px;margin:0 5px 10px 0}button{border:0;border-radius:9px;padding:11px 15px;background:#77f3cf;color:#09231c;font-weight:700;cursor:pointer;margin:5px 5px 0 0}button.secondary{background:#263853;color:#e5edf9}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #77f3cf;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e1c;border:1px solid #293a53;border-radius:12px;padding:22px;font:16px/1.65 monospace;color:#b8f7df}input{width:100%;background:#080e1c;color:white;border:1px solid #43536d;border-radius:8px;padding:13px;font:inherit}label{display:block;margin:12px 0 6px}.bar{height:8px;background:#263853;border-radius:8px;overflow:hidden;margin:5px 0 12px}.bar i{display:block;height:100%;background:#77f3cf}.good{color:#77f3cf}.bad{color:#ffb0a2}.coach{white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#a3b3cc;font-size:12px}@media(max-width:700px){main{padding:15px}.layout{grid-template-columns:1fr}.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.stats{gap:5px}.stat{padding:9px}.stat b{font-size:20px}}
-select{width:100%;padding:12px;background:#080e1c;color:#e5edf9;border:1px solid #43536d;border-radius:8px;font:inherit}.choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #43536d;border-radius:9px;margin:8px 0;cursor:pointer}.choice input{width:auto;accent-color:#77f3cf}.choice:has(input:checked){border-color:#77f3cf}.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-body{background:radial-gradient(ellipse at 75% 0%,#18334c 0,transparent 44%),#080e1c}main{max-width:1400px}.layout{grid-template-columns:245px minmax(0,1fr)}.panel{box-shadow:0 12px 36px #0003}.stats{margin-bottom:18px}.stat b{transition:color .25s}button{transition:transform .18s,background .18s,box-shadow .18s}button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 18px #77f3cf20}button:active:not(:disabled){transform:translateY(0)}#workspace{overflow:hidden;position:relative;padding:26px}.journey{display:flex;align-items:center;gap:8px;margin:0 0 23px}.step{flex:1;min-width:0;color:#a3b3cc;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.step:before{content:'';display:block;height:4px;background:#30425c;border-radius:8px;margin-bottom:8px;transition:background .35s}.step.current{color:#77f3cf}.step.current:before,.step.done:before{background:#77f3cf}.challenge-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}.editor{border:1px solid #30425c;border-radius:14px;overflow:hidden;background:#080e1c}.editor-head{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:#1a2940;color:#afc2dc;font-size:12px}.dots{color:#77f3cf;letter-spacing:3px}.editor pre{margin:0;padding:16px 10px;border:none;border-radius:0;overflow-x:auto;font-size:14px;white-space:pre;line-height:1.9}.line{display:block}.ln{display:inline-block;width:30px;color:#70849f;text-align:right;margin-right:14px;user-select:none}.kw{color:#c4a9ff}.num{color:#ffc68a}.fn{color:#81c8ff}.response{background:#17253b;border:1px solid #334662;border-radius:14px;padding:18px}.response h3{font-size:17px}.response label{font-size:13px}.response input:not([type=radio]){font-family:monospace;font-size:16px}.response #checkAnswer{width:100%;margin-top:15px}.choice{background:#0d1728;transition:background .2s,border .2s}.choice:hover{background:#223650}.choice:has(input:checked){background:#173b3b}.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.mode-switch button{margin:0;font-size:11px;padding:9px 5px}.mode-switch button:first-child{grid-column:span 2}.mode-switch .selected{background:#77f3cf;color:#09231c}.challenge-enter{animation:arrive .32s ease both}@keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}.result{margin-top:16px;border-top:1px solid #40516b;padding-top:13px;animation:arrive .25s ease}.result #next{width:100%}.mini-progress{display:flex;gap:5px;margin-top:8px}.mini-progress i{height:5px;flex:1;background:#354761;border-radius:8px}.mini-progress i.on{background:#77f3cf}.challenge-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.challenge-meta .tag{font-size:11px}.kbd{font-size:11px;color:#afc2dc;margin-top:8px}.bar i{transition:width .35s}.sessionline{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.sessionline small{font-variant-numeric:tabular-nums}.response #feedback:empty{display:none}.response #feedback:not(:empty){margin-top:12px}.response #feedback .good,.response #feedback .bad{font-size:17px}.response #feedback p{overflow-wrap:anywhere}.response button:disabled{transform:none}.topic-skill{margin:0 0 10px}@media(max-width:1000px){.challenge-grid{grid-template-columns:1fr}}@media(max-width:700px){.layout{grid-template-columns:1fr}#workspace{padding:15px}.journey{gap:4px}.step{font-size:9px}.editor pre{font-size:12px}.response{padding:14px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+"""Topic 1 - Python basics: variables, data types, operators, input and output.
 
-.assessment-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.25fr);align-items:center;gap:28px;margin:24px 0 0;padding:26px 30px;border:1px solid #498b83;background:linear-gradient(115deg,#142d36,#111c30);box-shadow:0 12px 36px #0003}.assessment-kicker{font-size:11px;letter-spacing:.14em;font-weight:800;color:#77f3cf}.assessment-hero h2{margin:6px 0;font-size:25px}.assessment-hero label{margin:0}.assessment-hero p{margin:0}.assessment-control #assessment{min-height:68px;width:100%;padding:16px 20px;font-size:22px;font-weight:700;border:2px solid #77f3cf;background:#0b1b27;color:#e5edf9;cursor:pointer;box-shadow:0 0 0 4px #77f3cf12}.assessment-control #assessment:focus-visible{outline:2px solid #fff;outline-offset:4px}.assessment-control #assessment option{font-size:16px;background:#111c30;color:#e5edf9}@media(max-width:700px){.assessment-hero{grid-template-columns:1fr;gap:15px;padding:20px;margin-top:18px}.assessment-control #assessment{min-height:62px;font-size:19px}.assessment-hero h2{font-size:23px}}
+STARTER FILE: finish every function marked TODO, then run the tests for this
+topic (see README.md). Functions marked WORKED EXAMPLE are already done.
+"""
 
-.assessment-hero{display:block}.assessment-control{margin-top:20px}.assessment-control #assessment{display:block;min-height:82px;width:100%}
-</style></head><body><main><header><span class="brand">SKILLGAP / STUDIO 6.4</span><small id="mode">Offline · procedural</small></header><h1>Build your coding fluency.</h1><p class="muted">Python competency lab · read, debug, explain and complete code</p><section class="panel assessment-hero" aria-labelledby="assessment-title"><div><div class="assessment-kicker">ASSESSMENT STUDIO · PRIMARY CONTROL</div><h2 id="assessment-title"><label for="assessment">Assessment mode</label></h2><p class="muted">Choose how you want to demonstrate your Python skills. This changes the challenges below.</p></div><div class="assessment-control"><select id="assessment" aria-label="Assessment mode"><option value="mixed">Mixed skills</option><option value="read">Read code</option><option value="debug">Debug code</option><option value="explain">Explain code</option><option value="write">Complete code</option></select></div></section><div class="layout"><aside><section class="panel"><h3>Learning paths</h3><div id="topics" class="topics"></div><button class="secondary" id="dashboard">Skill dashboard</button><button class="secondary" id="export">Export progress</button></section><section class="panel"><h3>Concept signals</h3><div id="signals"></div></section></aside><div><div id="stats" class="stats"></div><section class="panel" id="workspace"></section><section class="panel" id="coachPanel" hidden><h3>Learning coach</h3><p id="coach" class="coach"></p><label for="ask">Ask about this concept</label><input id="ask" maxlength="500" placeholder="Why does range stop before the endpoint?"><button id="askBtn">Ask coach</button></section></div></div><footer>Practice indicators, not validated mastery. Offline exercises use procedural generation, not AI. Connected mode sends relevant exercise and learning context to the configured model. No generated Python is executed. Complete-code mode checks the intended line, not arbitrary equivalent Python. Debugging and explanation are multiple-choice practice.</footer></main><script>
-const $=id=>document.getElementById(id), levels=['Beginner','Intermediate','Advanced'];
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const templates={Variables:[['Assignment','Arithmetic'],['Reassignment','Modulo'],['Floor division','Expression order']],Conditions:[['Comparison','Parity'],['Boolean AND','Boolean OR'],['Nested conditions','Branch priority']],Loops:[['Range boundaries','Accumulator'],['Range step','Reverse range'],['Nested loops','Continue']],Functions:[['Return value','Parameters'],['Nested calls','Default parameters'],['Recursion','Local scope']],Lists:[['Indexing','Negative indexing'],['Append and pop','Slicing'],['Comprehension','Aliasing']]};
-function generate(concept,nums){let [a,b,c]=nums||[rand(2,18),rand(2,18),rand(2,18)];let code,answer,hint;const set=(x,y,z)=>{code=x;answer=y;hint=z};let r=(s,e,d=1)=>{let out=[];for(let i=s;d>0?i<e:i>e;i+=d)out.push(i);return out},sum=x=>x.reduce((s,n)=>s+n,0);switch(concept){
-case 'Assignment':set(`x = ${a}\ny = x\nprint(y)`,a,'Assignment copies the current integer value.');break;
-case 'Arithmetic':set(`x = ${a}\ny = ${b}\nprint(x + y * ${c})`,a+b*c,'Multiplication happens before addition.');break;
-case 'Reassignment':set(`x = ${a}\ny = x\nx += ${b}\nprint(x + y)`,2*a+b,'Changing x does not change the integer stored in y.');break;
-case 'Modulo':set(`print(${a*b+c} % ${b})`,(a*b+c)%b,'Modulo returns the remainder.');break;
-case 'Floor division':set(`print(-${a*b+c} // ${b})`,Math.floor(-(a*b+c)/b),'Floor division rounds toward negative infinity.');break;
-case 'Expression order':set(`print((${a} + ${b}) * ${c} - ${b} ** 2)`,(a+b)*c-b*b,'Parentheses, then powers, multiplication, subtraction.');break;
-case 'Comparison':set(`x = ${a}\nif x > ${b}:\n    print(1)\nelse:\n    print(0)`,+(a>b),'Compare the two values before choosing a branch.');break;
-case 'Parity':set(`if ${a} % 2 == 0:\n    print(${b})\nelse:\n    print(${c})`,a%2===0?b:c,'Even numbers have remainder zero when divided by two.');break;
-case 'Boolean AND':set(`if ${a} > ${b} and ${b} < ${c}:\n    print(1)\nelse:\n    print(0)`,+(a>b&&b<c),'Both conditions must be true.');break;
-case 'Boolean OR':set(`if ${a} == ${b} or ${c} > ${a}:\n    print(1)\nelse:\n    print(0)`,+(a===b||c>a),'Only one condition needs to be true.');break;
-case 'Nested conditions':set(`x = ${a}\nif x > ${b}:\n    if x % 2 == 0:\n        print(2)\n    else:\n        print(1)\nelse:\n    print(0)`,a>b?(a%2===0?2:1):0,'Check the outer condition before entering the inner branch.');break;
-case 'Branch priority':set(`x = ${a}\nif x > ${b}:\n    print(1)\nelif x > ${c}:\n    print(2)\nelse:\n    print(3)`,a>b?1:a>c?2:3,'Only the first true branch executes.');break;
-case 'Range boundaries':set(`count = 0\nfor i in range(${a}, ${a+b}):\n    count += 1\nprint(count)`,b,'range includes its start and excludes its stop.');break;
-case 'Accumulator':set(`total = ${c}\nfor i in range(${a}, ${a+b}):\n    total += i\nprint(total)`,c+sum(r(a,a+b)),'Start at the initial total and add each value once.');break;
-case 'Range step':set(`total = 0\nfor i in range(${a}, ${a+b+c}, ${c}):\n    total += i\nprint(total)`,sum(r(a,a+b+c,c)),'The third argument is the step; stop before the endpoint.');break;
-case 'Reverse range':set(`total = 0\nfor i in range(${a+b}, ${a}, -${c}):\n    total += i\nprint(total)`,sum(r(a+b,a,-c)),'Start at the larger value, subtract the step, exclude the stop.');break;
-case 'Nested loops':set(`count = 0\nfor i in range(${a}):\n    for j in range(${b}):\n        count += 1\nprint(count)`,a*b,'The inner loop runs fully for each outer iteration.');break;
-case 'Continue':set(`total = 0\nfor i in range(${a}, ${a+b}):\n    if i % ${c} == 0:\n        continue\n    total += i\nprint(total)`,sum(r(a,a+b).filter(i=>i%c!==0)),'continue skips the remainder of the current iteration.');break;
-case 'Return value':set(`def f(x):\n    return x + ${b}\nprint(f(${a}))`,a+b,'Substitute the argument for x, then return the result.');break;
-case 'Parameters':set(`def f(x, y):\n    return x - y\nprint(f(${a}, ${b}))`,a-b,'Arguments are assigned to parameters in order.');break;
-case 'Nested calls':set(`def f(x):\n    return x * ${b}\nprint(f(f(${a})))`,a*b*b,'Evaluate the inner function call first.');break;
-case 'Default parameters':set(`def f(x, y=${b}):\n    return x + y\nprint(f(${a}) + f(${a}, ${c}))`,2*a+b+c,'Use the default only when the second argument is omitted.');break;
-case 'Recursion':{let n=a%8+2;set(`def f(n):\n    if n <= 0:\n        return ${c}\n    return n + f(n - 1)\nprint(f(${n}))`,c+n*(n+1)/2,'Follow the calls to the base case, then add on the way back.');break;}
-case 'Local scope':set(`x = ${a}\ndef f():\n    x = ${b}\n    return x + ${c}\nprint(f() + x)`,a+b+c,'The x inside f is local; the global x is unchanged.');break;
-case 'Indexing':set(`items = [${a}, ${b}, ${c}]\nprint(items[1])`,b,'Index 0 is the first item, index 1 the second.');break;
-case 'Negative indexing':set(`items = [${a}, ${b}, ${c}]\nprint(items[-2])`,b,'Negative indices count backward from the end.');break;
-case 'Append and pop':set(`items = [${a}, ${b}]\nitems.append(${c})\nitems.pop(0)\nprint(sum(items))`,b+c,'append adds to the end; pop(0) removes the first element.');break;
-case 'Slicing':set(`items = [${a}, ${b}, ${c}, ${a+b}]\nprint(sum(items[1:3]))`,b+c,'A slice includes index 1 and excludes index 3.');break;
-case 'Comprehension':set(`items = [x * x for x in range(${a}) if x % 2 == 0]\nprint(sum(items))`,sum(r(0,a).filter(x=>x%2===0).map(x=>x*x)),'Filter even numbers first, then square and sum.');break;
-case 'Aliasing':set(`a = [${a}, ${b}]\nb = a\nb.append(${c})\nprint(sum(a))`,a+b+c,'Both names refer to the same list object.');break;
-default:throw Error('Unknown concept');}return {code,answer,hint,concept};}
-let profiles={};try{profiles=JSON.parse(localStorage.getItem('skillgap-v5')||'{}')}catch{};
-const fresh=()=>({level:0,streak:0,misses:0,phase:'Independent',target:null,history:[],concepts:{}});
-// Recover safely from invalid or outdated saved data.
-if(!profiles || typeof profiles!=='object' || Array.isArray(profiles)) profiles={};
-for(const t of Object.keys(profiles)){const v=profiles[t];if(!templates[t]||!v||typeof v!=='object'){delete profiles[t];continue}const base=fresh();for(const k of ['level','streak','misses']) if(!Number.isInteger(v[k])||v[k]<0) v[k]=base[k];v.level=Math.min(2,v.level);if(!['Independent','Guided practice','Independent retry'].includes(v.phase))v.phase='Independent';if(!Array.isArray(v.history))v.history=[];v.history=v.history.filter(x=>x&&typeof x==='object'&&typeof x.correct==='boolean');if(!v.concepts||typeof v.concepts!=='object'||Array.isArray(v.concepts))v.concepts={};for(const k of Object.keys(v.concepts)){let c=v.concepts[k];if(!c||!Number.isFinite(c.wrong)||!Number.isFinite(c.right))delete v.concepts[k]}}
-let topic='Loops',p,q,started,hinted=false,online=false,token=0;
-function save(){try{localStorage.setItem('skillgap-v5',JSON.stringify(profiles))}catch{}}
-function profile(t){return profiles[t]||(profiles[t]=fresh())}function accuracy(a){return a.length?Math.round(100*a.filter(x=>x.correct).length/a.length):null}function ratio(a){return a.length?accuracy(a)+'%':'—'}
-function chooseConcept(p,t){let options=templates[t][p.level];if(p.phase!=='Independent'&&options.includes(p.target))return p.target;return [...options].sort((a,b)=>{let rank=c=>{let x=p.concepts[c];return x?x.wrong*2-x.right:-0.5};return rank(b)-rank(a)||Math.random()-.5})[0]}
-function transition(p,correct,concept){let phase=p.phase;if(phase==='Guided practice'){if(correct){p.phase='Independent retry';p.misses=0}else if(++p.misses>=2){p.level=Math.max(0,p.level-1);p.misses=0;p.target=null}return}if(!correct){p.streak=0;p.misses=0;p.phase='Guided practice';p.target=concept;return}p.phase='Independent';p.target=null;if(++p.streak>=2){p.level=Math.min(2,p.level+1);p.streak=0}}
-function chrome(){ $('topics').innerHTML=Object.keys(templates).map(t=>`<button class="secondary ${t===topic?'active':''}" data-topic="${t}">${t}<br><small>${levels[profile(t).level]}</small></button>`).join('');document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>begin(b.dataset.topic));let all=Object.values(profiles).flatMap(v=>v.history),ind=all.filter(x=>!x.assisted),retry=all.filter(x=>x.phase==='Independent retry');$('stats').innerHTML=[['Attempts',all.length],['Independent',ratio(ind)],['Retry success',ratio(retry)]].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('');let weaknesses=Object.entries(profiles).flatMap(([t,v])=>Object.entries(v.concepts).map(([c,s])=>({t,c,...s}))).filter(x=>x.wrong).sort((a,b)=>(b.wrong-b.right)-(a.wrong-a.right));$('signals').innerHTML=weaknesses.slice(0,5).map(x=>`<p>${esc(x.c)}<br><small>${x.wrong} misses · ${x.right} independent correct</small></p>`).join('')||'<p class="muted">Mistakes will identify concepts to revisit.</p>';}
-async function api(path,body){let res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!res.ok)throw Error('AI unavailable');return res.json()}
-async function begin(t){topic=t;p=profile(t);await next()}
-async function next(){let id=++token;chrome();$('coachPanel').hidden=true;$('workspace').innerHTML='<p>Preparing your next challenge…</p>';let concept=chooseConcept(p,topic),candidate,source='Procedural';if(online){try{let result=await api('generate',{topic,level:levels[p.level],concept,history:p.history.slice(-5).map(({concept,correct,answer,expected})=>({concept,correct,answer,expected}))});if(Array.isArray(result.nums)&&result.nums.length===3&&result.nums.every(n=>Number.isInteger(n)&&n>=2&&n<=18)){candidate=generate(concept,result.nums);source='AI-directed';}}catch{}}if(id!==token)return;let seen=new Set(p.history.map(x=>x.code));if(!candidate||seen.has(candidate.code)){source='Procedural';for(let i=0;i<100;i++){candidate=generate(concept);if(!seen.has(candidate.code))break}}q={...candidate,source};started=Date.now();hinted=false;render()}
-const modeLabels={read:'Read code',debug:'Debug code',explain:'Explain code',write:'Complete code'};
-const shuffled=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-function assessmentFor(q,mode){
- if(mode==='read')return {code:q.code,prompt:'Predict the exact integer output.',expected:String(q.answer),numeric:true};
- if(mode==='explain'){let others=Object.values(templates).flat(2).filter(c=>c!==q.concept);let choices=shuffled([...shuffled(others).slice(0,3).map(c=>generate(c).hint),q.hint]);return {code:q.code,prompt:'Which explanation correctly describes the key concept?',expected:q.hint,choices};}
- let lines=q.code.split('\n');let i=lines.findIndex(l=>l.trim().startsWith('for ')||l.trim().startsWith('if ')||l.trim().startsWith('return ')||l.includes(' = ')||l.includes('.append('));if(i<0)i=lines.length-1;
- let original=lines[i].trim(),indent=lines[i].match(/^\s*/)[0];
- if(mode==='write'){lines[i]=indent+'____';return {code:lines.join('\n'),prompt:'Complete the missing line so the program prints '+q.answer+'. Use the original code style; omit leading indentation.',expected:original};}
- // A deliberately malformed Python line: select its valid replacement.
- let bad=original.endsWith(':')?original.slice(0,-1):original+' @';lines[i]=indent+bad;
- let wrong=[original+' @',original+' ?',original+' $'].filter(v=>v!==bad);while(wrong.length<3)wrong.push(original+' !');
- return {code:lines.join('\n'),prompt:'A syntax error was introduced on line '+(i+1)+'. Select the valid replacement that restores the original behavior.',expected:original,choices:shuffled([original,...wrong])};
-}
-$('assessment').onchange=()=>begin(topic);
-function render(){let guided=p.phase==='Guided practice';let selected=$('assessment').value;let mode=selected==='mixed'?['read','debug','explain','write'][p.history.length%4]:selected;let task=assessmentFor(q,mode);$('workspace').innerHTML=`<span class="tag">${topic}</span><span class="tag">${levels[p.level]}</span><span class="tag">${p.phase}</span><span class="tag">${q.source}</span><h2>${esc(q.concept)}</h2><span class="tag">${modeLabels[mode]}</span><p>${esc(task.prompt)}</p><pre>${esc(task.code)}</pre><form id="form" novalidate><label for="answer">Your answer</label>${task.choices?task.choices.map((c,i)=>`<label class="choice"><input type="radio" name="choice" value="${i}">${esc(c)}</label>`).join(''):`<input id="answer" ${task.numeric?'inputmode="numeric"':'spellcheck="false"'} autocomplete="off" required>`}<button type="submit" id="checkAnswer">Check answer</button>${guided?'<button type="button" class="secondary" id="hint">Get a hint</button>':''}</form><div id="feedback" aria-live="polite"></div>`;if(guided){$('hint').onclick=()=>{hinted=true;showCoach(q.hint)}}$('form').onsubmit=e=>{e.preventDefault();if($('checkAnswer').disabled)return;try{let chosen=document.querySelector('input[name="choice"]:checked');let value=task.choices?(chosen?task.choices[Number(chosen.value)]:null):$('answer').value.trim();if(value===null||value===''){ $('feedback').textContent='Provide an answer before checking.';return}if(task.numeric&&!/^[+-]?\d+$/.test(value.replace(/−/g,'-'))){$('feedback').textContent='Enter a whole number.';return}let normalize=x=>x.trim().replace(/\s+/g,'');let correct=task.numeric?Number(value.replace(/−/g,'-'))===Number(task.expected):mode==='write'?normalize(value)===normalize(task.expected):value===task.expected,phase=p.phase,old=p.level;let rec={concept:q.concept,code:q.code,source:q.source,answer:value,expected:task.expected,mode,correct,phase,assisted:guided,hinted,level:levels[old],seconds:Math.round((Date.now()-started)/1000)};p.history.push(rec);let s=p.concepts[q.concept]||(p.concepts[q.concept]={wrong:0,right:0});if(!correct)s.wrong++;else if(!guided)s.right++;transition(p,correct,q.concept);save();chrome();$('form').querySelectorAll('input,button').forEach(el=>el.disabled=true);$('feedback').innerHTML=`<p class="${correct?'good':'bad'}"><b>${correct?'Correct!':'Not quite. Expected: '+esc(task.expected)}</b></p><p>${esc(q.hint)}</p><p>${p.level>old?'Level increased.':p.level<old?'Rebuilding at an easier level.':'Next: '+p.phase}</p><button id="next">Next challenge</button>`;$('next').onclick=next;showCoach(correct?'Review the reasoning, then continue.':q.hint);}catch(err){console.error(err);$('feedback').textContent='Could not check this answer. Choose a topic again to reload the challenge.';}};}
+from utils import header
 
-function journey(n){return `<div class="journey" aria-label="Assessment progress">${['Understand','Respond','Review','Advance'].map((x,i)=>`<div class="step ${i<n?'done':i===n?'current':''}">${x}</div>`).join('')}</div>`}
-function highlight(line){return line.split(/(\b(?:def|return|if|else|elif|for|in|and|or|continue|print|range|sum)\b|\b\d+\b)/g).map(t=>/^\d+$/.test(t)?`<span class="num">${esc(t)}</span>`:/^(print|range|sum)$/.test(t)?`<span class="fn">${esc(t)}</span>`:/^(def|return|if|else|elif|for|in|and|or|continue)$/.test(t)?`<span class="kw">${esc(t)}</span>`:esc(t)).join('')}
-const baseRender=render;
-render=function(){baseRender();let w=$('workspace'), pre=w.querySelector('pre'), form=$('form'), feedback=$('feedback');let prompt=pre.previousElementSibling;let source=pre.textContent;let editor=document.createElement('div');editor.className='editor';editor.innerHTML='<div class="editor-head"><span><span class="dots">● ● ●</span> &nbsp; challenge.py</span><span>Python 3</span></div>';pre.innerHTML=source.split('\n').map((l,i)=>`<span class="line"><span class="ln" aria-hidden="true">${i+1}</span>${highlight(l)}</span>`).join('');editor.append(pre);let grid=document.createElement('div');grid.className='challenge-grid';let response=document.createElement('div');response.className='response';response.innerHTML='<h3>Your solution</h3>';response.append(prompt,form,feedback);let k=document.createElement('div');k.className='kbd';k.textContent='Enter to submit · review before continuing';form.append(k);grid.append(editor,response);w.append(grid);let top=document.createElement('div');top.innerHTML=`<div class="sessionline"><small>ASSESSMENT STUDIO / CHALLENGE ${p.history.length+1}</small><small>Level ${p.level+1} of 3</small></div>${journey(0)}`;w.prepend(top);w.classList.remove('challenge-enter');void w.offsetWidth;w.classList.add('challenge-enter');let j=top.querySelector('.journey');function stage(n){j.outerHTML=journey(n);j=top.querySelector('.journey')}form.addEventListener('input',()=>stage(1));form.addEventListener('submit',()=>{if($('checkAnswer').disabled){stage(2);feedback.classList.add('result');let next=$('next');if(next){next.addEventListener('click',()=>stage(3),{once:true});next.focus({preventScroll:true})}}});};
 
-function showCoach(text){
-  $('coachPanel').hidden = false;
-  $('coach').innerHTML = esc(text)
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    .replace(/`([^`]+)`/g, '<code>$1</code>');
-}
-$('askBtn').onclick=async()=>{let question=$('ask').value.trim();if(!question||!q)return;if(!online){showCoach(q.hint+'\nOffline mode: live follow-up answers require the backend and API key.');return}let id=token,btn=$('askBtn');btn.disabled=true;try{let r=await api('coach',{question,code:q.code,concept:q.concept,phase:p.phase});if(id===token)showCoach(r.text)}catch{if(id===token)showCoach(q.hint+'\nLive coach unavailable.')}finally{btn.disabled=false}};
-$('dashboard').onclick=()=>{token++;$('coachPanel').hidden=true;chrome();$('workspace').innerHTML='<h2>Skill dashboard</h2><p class="muted">Independent accuracy excludes guided practice. These are practice indicators, not certified competence.</p><div class="mode-grid">'+Object.entries(modeLabels).map(([m,label])=>{let a=Object.values(profiles).flatMap(v=>v.history).filter(x=>!x.assisted&&x.mode===m);return `<div class="stat"><small>${label}</small><b>${ratio(a)}</b><small>${a.length} attempts</small></div>`}).join('')+'</div><h3 style="margin-top:22px">Topic performance</h3>'+Object.keys(templates).map(t=>{let v=profile(t),a=v.history.filter(x=>!x.assisted),g=v.history.filter(x=>x.assisted),r=a.filter(x=>x.phase==='Independent retry');return `<h3>${t} · ${levels[v.level]}</h3><small>Independent ${ratio(a)} (${a.length} attempts) · Guided ${ratio(g)} · Retry ${ratio(r)}</small><div class="bar"><i style="width:${accuracy(a)||0}%"></i></div>`}).join('')};
-$('export').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(profiles,null,2)],{type:'application/json'}));a.href=url;a.download='skillgap-v5-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-window.addEventListener('error',e=>{let f=$('feedback');if(f)f.textContent='A page error occurred. Reload this file and try again.';});
-async function init(){if(location.protocol!=='file:'){try{let r=await fetch('/api/status');online=(await r.json()).enabled===true}catch{}}$('mode').textContent=online?'Connected · AI enabled':'Offline · procedural';begin(topic)}
-init();
-</script></body></html>
+# WORKED EXAMPLE: this one is already finished. Read it, then copy its style.
+def celsius_to_fahrenheit(celsius):
+    """Convert a temperature from Celsius to Fahrenheit."""
+    return celsius * 9 / 5 + 32
+
+
+def bmi(weight_kg, height_m):
+    """Body-mass index = weight / height squared.
+
+    Hint: BMI is weight divided by height squared. Use ** for the power.
+    """
+    # TODO: write your code here, then delete the raise line below.
+    return weight_kg / (height_m ** 2)
+
+
+def simple_interest(principal, rate_percent, years):
+    """Interest earned without compounding.
+
+    Hint: Multiply principal, rate_percent and years, then divide by 100.
+    """
+    # TODO: write your code here, then delete the raise line below.
+    return principal * rate_percent * years / 100
+
+
+def fahrenheit_to_celsius(fahrenheit):
+    """Convert a temperature from Fahrenheit to Celsius.
+
+    Hint: Reverse the Celsius formula: C = (F - 32) * 5 / 9. Check: 212 ->
+          100.0.
+    """
+    # TODO: write your code here, then delete the raise line below.
+    return (fahrenheit - 32) * 5 / 9
+
+
+def compound_interest(principal, rate_percent, years, times_per_year=1):
+    """Final amount (principal plus interest) when interest is compounded.
+
+    Hint: Each period multiplies the balance by (1 + rate), where rate =
+          rate_percent / 100 / times_per_year. Raise that to times_per_year *
+          years. Check: compound_interest(1000, 10, 2) -> 1210.0.
+    """
+    # TODO: write your code here, then delete the raise line below.
+    return principal * (1 + rate_percent / (100 * times_per_year)) ** (times_per_year * years)
+
+
+def demo():
+    header("1. BASICS: variables, types, operators")
+
+    # --- Variables and data types -------------------------------------
+    print("Data types:")
+    for value in ("Python", 3.13, 42, True, None):
+        print(f"  {value!r:<10} has type {type(value).__name__}")
+
+    # --- Arithmetic operators -----------------------------------------
+    a, b = 17, 5
+    print(f"\nArithmetic with a={a}, b={b}:")
+    print(f"  a + b  = {a + b}")
+    print(f"  a - b  = {a - b}")
+    print(f"  a * b  = {a * b}")
+    print(f"  a / b  = {a / b}     (true division, always a float)")
+    print(f"  a // b = {a // b}       (floor division)")
+    print(f"  a % b  = {a % b}       (remainder)")
+    print(f"  a ** b = {a ** b}  (power)")
+
+    # --- Augmented assignment and swapping ----------------------------
+    total = 10
+    total += 5
+    total *= 2
+    print(f"\nAugmented assignment: 10 += 5, *= 2 gives {total}")
+    x, y = 1, 2
+    x, y = y, x
+    print(f"Swap without a temp variable: x={x}, y={y}")
+
+    # --- Type conversion ----------------------------------------------
+    print("\nType conversion:")
+    print(f"  int('42') + 1   = {int('42') + 1}")
+    print(f"  float('3.5')    = {float('3.5')}")
+    print(f"  int(7.9)        = {int(7.9)}   (truncates, does not round)")
+    print(f"  round(7.9)      = {round(7.9)}")
+    print(f"  str(10) + '!'   = {str(10) + '!'}")
+    print(f"  bool(0), bool('') -> {bool(0)}, {bool('')}   (empty/zero is False)")
+
+    # --- Formatted output with f-strings ------------------------------
+    print("\nf-string formatting:")
+    print(f"  {3.14159:.2f}   two decimal places")
+    print(f"  {1234567:,}   thousands separator")
+    print(f"  {0.256:.1%}   percentage")
+    print(f"  {42:05d}   zero padded")
+    print(f"  {'left':<8}|{'right':>8}|{'mid':^8}|   alignment")
+
+    # --- Putting it together ------------------------------------------
+    print("\nSmall calculations:")
+    print(f"  36.6 C  = {celsius_to_fahrenheit(36.6):.1f} F")
+    print(f"  BMI of 70 kg at 1.75 m = {bmi(70, 1.75):.1f}")
+    print(f"  Interest on 1000 at 5% for 3 years = {simple_interest(1000, 5, 3):.2f}")
+
+
+if __name__ == "__main__":
+    demo()
