@@ -1,0 +1,62 @@
+{
+  "name": "Rico's Street Tacos",
+  "type": "food truck",
+  "tone": "friendly, quick and clear, like a helpful employee at the window",
+  "address": "1600 Example St, Houston, TX",
+  "hours": "Mon–Thu 10am–9pm, Fri–Sat 10am–10pm, closed Sunday",
+  "schedule": {
+    "sun": null,
+    "mon": "10:00-21:00",
+    "tue": "10:00-21:00",
+    "wed": "10:00-21:00",
+    "thu": "10:00-21:00",
+    "fri": "10:00-22:00",
+    "sat": "10:00-22:00"
+  },
+  "timezone": "America/Chicago",
+  "voice": {
+    "style": "warm, relaxed and friendly, like a real person at the window",
+    "accent": ""
+  },
+  "phone": "(000) 000-0000",
+  "payment": "Cash, card (no fee), Zelle",
+  "delivery": "No delivery yet. Pickup only, call ahead for big orders.",
+  "menu": [
+    [
+      "Street taco (pastor, fajita, chicken, barbacoa)",
+      "$3.50",
+      "taco"
+    ],
+    [
+      "Quesadilla",
+      "$9",
+      "quesadilla"
+    ],
+    [
+      "Burrito",
+      "$10",
+      "burrito"
+    ],
+    [
+      "Torta",
+      "$11",
+      "torta"
+    ],
+    [
+      "Loaded fries",
+      "$9",
+      "fries"
+    ],
+    [
+      "Agua fresca (horchata, piña, jamaica)",
+      "$4",
+      "drink"
+    ]
+  ],
+  "extras": "Catering available for 20+ people with 48 hours notice. Vegetarian tacos available.",
+  "favorites": "Al pastor tacos and the loaded fries are the most ordered. Horchata goes great with spicy food.",
+  "spice": "Salsa verde is mild, salsa roja is hot. Both are free on the side.",
+  "waitTime": "Usually 5 to 10 minutes, longer at lunch rush (12 to 1pm).",
+  "parking": "Free parking in the lot next to the truck.",
+  "kids": "Kids love the cheese quesadilla; we can make it smaller for $6."
+}
