@@ -422,6 +422,8 @@ renderer.setAnimationLoop(() => {
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) camBtn.hidden = false;
   const TV = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
   let stream = null, video = null, landmarker = null, timer = 0, prev = null, hits = [], lastWaveAt = 0, baseSpan = 0, lastNote = '';
+  // Arrival / departure: someone shows up after the spot was empty -> greet; nobody for a while -> reset for the next customer
+  let seenSince = 0, lastSeen = 0, emptySince = performance.now(), greetedAt = 0, present = false;
   const label = t => { camBtn.querySelector('span').textContent = t; };
   const note = t => { const f = document.getElementById('foot'); if (f) f.textContent = t; };
   async function loadTracker() {
@@ -463,6 +465,20 @@ renderer.setAnimationLoop(() => {
         near,
       });
     } else window.eyeFace(null);
+    if (landmarker) {
+      if (lm) {
+        lastSeen = now; if (!seenSince) seenSince = now;
+        // a face that stays ~0.8s (not someone walking past), after the spot was empty 8s+, at most once every 30s
+        if (!present && now - seenSince > 800 && (now - emptySince > 8000 || !greetedAt) && now - greetedAt > 30000) {
+          present = true; greetedAt = now; window.__arrive && window.__arrive();
+        }
+        if (now - seenSince > 800) present = true;
+      } else {
+        seenSince = 0;
+        if (present && now - lastSeen > 1500) { present = false; emptySince = now; }
+        if (!present && greetedAt && now - emptySince > 45000 && now - lastSeen > 45000) { greetedAt = 0; window.__leave && window.__leave(); }
+      }
+    }
     const msg = !landmarker ? 'Camera on · loading face tracking…' : lm ? 'Camera on · tracking your face' : 'Camera on · looking for your face';
     if (msg !== lastNote) { lastNote = msg; note(msg); }
     const m = motion();
@@ -481,11 +497,13 @@ renderer.setAnimationLoop(() => {
     loadTracker().catch(() => note('Face tracking couldn’t load; the reflection still works.'));
   }
   function stop() {
-    clearInterval(timer); timer = 0; baseSpan = 0; lastNote = ''; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; video = null; prev = null;
+    clearInterval(timer); timer = 0; baseSpan = 0; lastNote = ''; seenSince = 0; present = false; greetedAt = 0; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; video = null; prev = null;
     window.eyeReflect(null); window.eyeFace(null);
     camBtn.classList.remove('on'); camBtn.setAttribute('aria-pressed', 'false'); label('Camera');
   }
   camBtn.addEventListener('click', () => { stream ? stop() : start(); });
+  // If this browser already allowed the camera before, start it automatically (good for a counter tablet)
+  try { navigator.permissions && navigator.permissions.query({ name: 'camera' }).then(p => { if (p.state === 'granted' && !stream && !camBtn.hidden) start(); }).catch(() => {}); } catch {}
 }
 </script>
 
@@ -875,6 +893,24 @@ Business info: ${JSON.stringify(B)}`;
     resumeListening();
   }
   addEventListener('pointerdown', boot, true); addEventListener('keydown', boot, true);
+  // Someone walked up: look at them and say hi (time-of-day greeting), then listen
+  const hello = () => { const h = +new Date().toLocaleString('en-US', { timeZone: B.timezone, hour: 'numeric', hourCycle: 'h23' });
+    return `${h < 5 ? 'Hey there' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'}! Welcome to ${B.name}. What can I get you?`; };
+  window.__arrive = async () => {
+    if (!voiceOn || speaking || send.disabled) return;
+    if (!booted) { booted = true; hint.hidden = true; removeEventListener('pointerdown', boot, true); removeEventListener('keydown', boot, true); }
+    handsFree = true;
+    const g = hello(); add('assistant', g); history.push({ role: 'assistant', text: g });
+    await speakOut(g); resumeListening();
+  };
+  // Nobody there for a while: stop listening and clear the conversation and order, so the next customer starts fresh
+  window.__leave = () => {
+    if (speaking || send.disabled) return;
+    stopListening();                               // stays off until the next person arrives
+    history.length = 0; for (const k in cart) delete cart[k];
+    log.innerHTML = ''; add('assistant', `Hey! I'm the ${B.name} assistant. Ask me about hours, the menu, prices or catering.`);
+    updateOrderBar(); renderMenu(); state('idle');
+  };
   window.__wave = () => { if (!voiceOn) return; if (!booted) boot(null); else if (!listening && !dictLive) startListening(); };
 
   // ---- Voice input: Claude dictation in the preview, the browser's speech recognition on your own site ----
