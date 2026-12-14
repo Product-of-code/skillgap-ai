@@ -258,21 +258,33 @@ cornea.position.z = Math.sqrt(R * R - IRIS_R * IRIS_R) - RC * Math.cos(corneaThe
 cornea.renderOrder = 2;
 eye.add(cornea);
 
-// Your reflection: the camera image, mirrored and curved, faintly on the glass (only when the camera is on)
-const reflectMat = new THREE.ShaderMaterial({
-  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  uniforms: { uVid: { value: null }, uAmt: { value: 0 } },
-  vertexShader: `varying vec2 vP; void main(){ vP=vec2(position.x,-position.z)/${IRIS_R.toFixed(3)}; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `varying vec2 vP; uniform sampler2D uVid; uniform float uAmt;
-    void main(){ float r=length(vP); if(r>1.) discard;
-      vec2 p=vP*(1.0+0.35*r*r);                      // fisheye bulge, like a real curved lens
-      vec2 uv=vec2(0.5-p.x*0.5, 0.5+p.y*0.5);        // mirrored, like a reflection
-      vec3 c=texture2D(uVid,clamp(uv,0.,1.)).rgb;
-      float l=dot(c,vec3(.3,.59,.11));
-      gl_FragColor=vec4(mix(vec3(l),c,.5)*vec3(.85,1.,.95), uAmt*(1.-smoothstep(.7,1.,r))); }`
-});
-const reflect = new THREE.Mesh(new THREE.SphereGeometry(RC + 0.004, 48, 16, 0, Math.PI * 2, 0, corneaTheta), reflectMat);
-reflect.rotation.x = Math.PI / 2; reflect.position.z = cornea.position.z; reflect.renderOrder = 3; reflect.visible = false;
+// Your reflection, done like real glass: every point of the eye shows what it would mirror from where it faces,
+// so the reflection curves around the ball, slides as the eye turns, and is strongest at the edges (Fresnel)
+const reflVS = `varying vec3 vN; varying vec3 vV;
+  void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vV=normalize(mv.xyz); vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*mv; }`;
+const reflFS = `varying vec3 vN; varying vec3 vV; uniform sampler2D uVid; uniform float uAmt, uEdge, uCenter;
+  vec3 tap(vec2 uv){ return texture2D(uVid, clamp(uv, .001, .999)).rgb; }
+  void main(){
+    vec3 r = reflect(vV, normalize(vN));                     // direction this point mirrors
+    vec2 uv = vec2(.5 - r.x * .55, .5 + r.y * .55);          // front camera = what's in front of the eye (mirrored)
+    vec3 c = (tap(uv) * 2. + tap(uv + vec2(.006, 0.)) + tap(uv - vec2(.006, 0.)) + tap(uv + vec2(0., .006)) + tap(uv - vec2(0., .006))) / 6.;  // slight softness like curved glass
+    float l = dot(c, vec3(.3, .59, .11));
+    c = mix(vec3(l), c, .55) * vec3(.82, .97, 1.);           // reflections on dark glass lose some color
+    c = max(c - .18, 0.) * 1.45;                            // like real dark glass: bright things (you, lights) show, dark areas don't
+    float facing = max(dot(-vV, normalize(vN)), 0.);
+    float fres = pow(1. - facing, 2.2);                      // brighter toward the edges, like real glass
+    float a = uAmt * (uCenter + uEdge * fres) * smoothstep(.0, .25, facing);
+    gl_FragColor = vec4(c * a, 1.);
+  }`;
+const makeRefl = (center, edge) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uVid: { value: null }, uAmt: { value: 0 }, uCenter: { value: center }, uEdge: { value: edge } }, vertexShader: reflVS, fragmentShader: reflFS });
+const reflectMat = makeRefl(0.3, 0.9);       // on the dark eyeball: clearly visible, like a glossy marble
+const reflectCorneaMat = makeRefl(0.12, 0.45); // on the bright iris glass: subtle, so the iris still shows
+const reflectShell = new THREE.Mesh(new THREE.SphereGeometry(R * 1.006, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.62), reflectMat);
+reflectShell.rotation.x = Math.PI / 2; reflectShell.renderOrder = 3;
+const reflectCornea = new THREE.Mesh(new THREE.SphereGeometry(RC + 0.004, 48, 16, 0, Math.PI * 2, 0, corneaTheta), reflectCorneaMat);
+reflectCornea.rotation.x = Math.PI / 2; reflectCornea.position.z = cornea.position.z; reflectCornea.renderOrder = 4;
+const reflect = new THREE.Group(); reflect.add(reflectShell, reflectCornea); reflect.visible = false;
 eye.add(reflect);
 
 // Halo ring behind the eye
@@ -350,8 +362,8 @@ window.eyeFace = f => {
   faceBlink = f.blink;
 };
 window.eyeReflect = video => {
-  if (video) { const tex = new THREE.VideoTexture(video); tex.colorSpace = THREE.SRGBColorSpace; reflectMat.uniforms.uVid.value = tex; reflect.visible = true; }
-  else { reflect.visible = false; if (reflectMat.uniforms.uVid.value) reflectMat.uniforms.uVid.value.dispose(); reflectMat.uniforms.uVid.value = null; face = null; }
+  if (video) { const tex = new THREE.VideoTexture(video); tex.colorSpace = THREE.SRGBColorSpace; reflectMat.uniforms.uVid.value = reflectCorneaMat.uniforms.uVid.value = tex; reflect.visible = true; }
+  else { reflect.visible = false; if (reflectMat.uniforms.uVid.value) reflectMat.uniforms.uVid.value.dispose(); reflectMat.uniforms.uVid.value = reflectCorneaMat.uniforms.uVid.value = null; face = null; }
 };
 window.eyeAim = (x, y) => { target.set(x, y).clampScalar(-1.2, 1.2); lastPointer = performance.now() / 1000; focusChat = false; };
 
@@ -392,7 +404,7 @@ renderer.setAnimationLoop(() => {
   eye.scale.setScalar(1 + 0.08 * nearAmt);                          // and the eye comes a little closer to you
   glow += (wantGlow + 0.35 * smileAmt - glow) * 0.3;               // you smile -> it brightens
   irisMat.uniforms.uWarm.value = smileAmt * 0.8;
-  reflectMat.uniforms.uAmt.value = reflect.visible ? 0.22 + 0.1 * nearAmt : 0;
+  reflectMat.uniforms.uAmt.value = reflectCorneaMat.uniforms.uAmt.value = reflect.visible ? 0.26 + 0.14 * nearAmt : 0;   // closer = clearer reflection
   irisMat.uniforms.uSpin.value += spinSpeed * 0.016;
   irisMat.uniforms.uTime.value = t; irisMat.uniforms.uPupil.value = pupil; irisMat.uniforms.uGlow.value = glow;
   bloom.strength = 0.65 + 0.4 * (glow - 1);
