@@ -388,7 +388,8 @@ renderer.setAnimationLoop(() => {
   const wantGlow = state === 'thinking' ? 1.6 + 0.4 * Math.sin(t * 6) : state === 'listening' ? 1.25 + 0.15 * Math.sin(t * 3) : (voicing || state === 'speaking') ? 1.1 + 0.9 * speakAmt : 1;
   smileAmt += ((face ? face.smile : 0) - smileAmt) * 0.08; nearAmt += ((face ? face.near : 0) - nearAmt) * 0.06;
   spinSpeed += (wantSpin - spinSpeed) * 0.05;
-  pupil += (wantPupil + 0.07 * nearAmt - pupil) * 0.25;            // lean in -> pupil widens, like it's paying attention
+  pupil += (wantPupil + 0.16 * nearAmt - pupil) * 0.25;            // lean in -> pupil dilates, like it's paying attention
+  eye.scale.setScalar(1 + 0.08 * nearAmt);                          // and the eye comes a little closer to you
   glow += (wantGlow + 0.35 * smileAmt - glow) * 0.3;               // you smile -> it brightens
   irisMat.uniforms.uWarm.value = smileAmt * 0.8;
   reflectMat.uniforms.uAmt.value = reflect.visible ? 0.22 + 0.1 * nearAmt : 0;
@@ -420,7 +421,7 @@ renderer.setAnimationLoop(() => {
   const camBtn = document.getElementById('camBtn');
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) camBtn.hidden = false;
   const TV = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-  let stream = null, video = null, landmarker = null, timer = 0, prev = null, hits = [], lastWaveAt = 0;
+  let stream = null, video = null, landmarker = null, timer = 0, prev = null, hits = [], lastWaveAt = 0, baseSpan = 0, lastNote = '';
   const label = t => { camBtn.querySelector('span').textContent = t; };
   const note = t => { const f = document.getElementById('foot'); if (f) f.textContent = t; };
   async function loadTracker() {
@@ -452,13 +453,18 @@ renderer.setAnimationLoop(() => {
     }
     if (lm) {
       const nose = lm[1], a = lm[33], b = lm[263], span = Math.hypot(a.x - b.x, a.y - b.y);
+      // Your usual distance becomes the baseline; leaning in makes your face bigger than that
+      baseSpan = baseSpan ? baseSpan * 0.993 + Math.min(span, baseSpan * 1.05) * 0.007 : span;
+      const near = Math.max(0, Math.min(1, (span / baseSpan - 1.05) / 0.4));
       window.eyeFace({
         x: -(nose.x - 0.5) * 2.4, y: (nose.y - 0.45) * 2.2,                              // look at you (mirrored like a selfie)
         blink: ((bs.eyeBlinkLeft || 0) + (bs.eyeBlinkRight || 0)) / 2 > 0.5,
         smile: Math.min(1, ((bs.mouthSmileLeft || 0) + (bs.mouthSmileRight || 0)) / 1.2),
-        near: Math.max(0, Math.min(1, (span - 0.12) / 0.15)),
+        near,
       });
     } else window.eyeFace(null);
+    const msg = !landmarker ? 'Camera on · loading face tracking…' : lm ? 'Camera on · tracking your face' : 'Camera on · looking for your face';
+    if (msg !== lastNote) { lastNote = msg; note(msg); }
     const m = motion();
     hits = hits.filter(t => now - t < 1200); if (m > 0.18) hits.push(now);
     if (hits.length >= 5 && now - lastWaveAt > 4000) { lastWaveAt = now; hits = []; window.__wave && window.__wave(); }   // wave -> wake up
@@ -475,7 +481,7 @@ renderer.setAnimationLoop(() => {
     loadTracker().catch(() => note('Face tracking couldn’t load; the reflection still works.'));
   }
   function stop() {
-    clearInterval(timer); timer = 0; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; video = null; prev = null;
+    clearInterval(timer); timer = 0; baseSpan = 0; lastNote = ''; if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; video = null; prev = null;
     window.eyeReflect(null); window.eyeFace(null);
     camBtn.classList.remove('on'); camBtn.setAttribute('aria-pressed', 'false'); label('Camera');
   }
