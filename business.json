@@ -58,5 +58,12 @@
   "spice": "Salsa verde is mild, salsa roja is hot. Both are free on the side.",
   "waitTime": "Usually 5 to 10 minutes, longer at lunch rush (12 to 1pm).",
   "parking": "Free parking in the lot next to the truck.",
-  "kids": "Kids love the cheese quesadilla; we can make it smaller for $6."
+  "kids": "Kids love the cheese quesadilla; we can make it smaller for $6.",
+  "theme": {
+    "accent": "#f5b945",
+    "accent2": "#ff6a3d",
+    "deep": "#5a3208",
+    "bg": "#07060a",
+    "nebula": "#3a1f06"
+  }
 }

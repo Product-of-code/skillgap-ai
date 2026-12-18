@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04070d">
+<meta name="theme-color" content="#07060a">
 <title>SkillGap Studio · Front Desk AI</title>
 <meta name="claude:search" content="A front desk AI chatbot demo for a sample taco food truck. A glowing 3D animated eye floats in a dark starry space and follows your pointer, spinning its iris while it thinks. You ask about hours, menu, prices and catering in a chat box below. Also called an AI avatar, conversational interface or virtual receptionist.">
 
 <style>
-:root{--mint:#77f3cf;--ink:#e8f1fb;--muted:#9fb1c8;--panel:rgba(10,16,28,.72);--line:rgba(119,243,207,.22)}
+:root{--mint:#f5b945;--acc-rgb:245,185,69;--on-acc:#1c1203;--bg:#07060a;--ink:#f3ede4;--muted:#b3a894;--panel:rgba(20,16,12,.78);--line:rgba(var(--acc-rgb),.22)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#04070d;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0;display:block;width:100%;height:100%}
 .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 32%,transparent 35%,rgba(0,0,0,.65) 100%)}
 header{position:fixed;top:calc(14px + env(safe-area-inset-top));left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;z-index:3}
@@ -22,43 +22,43 @@ header{position:fixed;top:calc(14px + env(safe-area-inset-top));left:18px;right:
 #log::-webkit-scrollbar{display:none}
 .msg{max-width:86%;padding:10px 13px;border-radius:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:pre-wrap;overflow-wrap:anywhere;animation:in .25s ease both}
 .msg.ai{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px}
-.msg.me{align-self:flex-end;background:rgba(119,243,207,.16);border:1px solid rgba(119,243,207,.35);border-bottom-right-radius:5px}
+.msg.me{align-self:flex-end;background:rgba(var(--acc-rgb),.16);border:1px solid rgba(var(--acc-rgb),.35);border-bottom-right-radius:5px}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .chipbar{display:flex;align-items:center;gap:4px}
 .chips{flex:1;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 0}
 .chips::-webkit-scrollbar{display:none}
-.arrow{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(10,16,28,.7);color:var(--mint);font-size:18px;line-height:1;cursor:pointer}
-.chips button{scroll-snap-align:start;min-height:36px;flex:none;border:1px solid var(--line);background:rgba(10,16,28,.6);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.arrow{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(20,16,12,.75);color:var(--mint);font-size:18px;line-height:1;cursor:pointer}
+.chips button{scroll-snap-align:start;min-height:36px;flex:none;border:1px solid var(--line);background:rgba(20,16,12,.65);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
 form{display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 10px;outline:none}
 input::placeholder{color:var(--muted)}
-form button{border:0;border-radius:13px;background:var(--mint);color:#052118;font-weight:800;padding:0 16px;cursor:pointer;font:inherit;font-weight:800}
+form button{border:0;border-radius:13px;background:var(--mint);color:var(--on-acc);font-weight:800;padding:0 16px;cursor:pointer;font:inherit;font-weight:800}
 form button:disabled{opacity:.5}
-.icon{flex:none;width:44px;border:1px solid var(--line)!important;background:rgba(119,243,207,.08)!important;color:var(--mint)!important;padding:0!important;display:grid;place-items:center}
+.icon{flex:none;width:44px;border:1px solid var(--line)!important;background:rgba(var(--acc-rgb),.08)!important;color:var(--mint)!important;padding:0!important;display:grid;place-items:center}
 .icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.icon.on{background:var(--mint)!important;color:#052118!important;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(119,243,207,.15)}}
-.cam{position:fixed;top:calc(40px + env(safe-area-inset-top));right:14px;z-index:5;height:36px;border-radius:999px;border:1px solid var(--line);background:rgba(10,16,28,.6);color:var(--ink);font:inherit;font-size:12px;padding:0 12px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.icon.on{background:var(--mint)!important;color:var(--on-acc)!important;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(var(--acc-rgb),.15)}}
+.cam{position:fixed;top:calc(40px + env(safe-area-inset-top));right:14px;z-index:5;height:36px;border-radius:999px;border:1px solid var(--line);background:rgba(20,16,12,.65);color:var(--ink);font:inherit;font-size:12px;padding:0 12px;display:flex;gap:6px;align-items:center;cursor:pointer}
 .cam svg{width:16px;height:16px;fill:none;stroke:var(--mint);stroke-width:2}
 .cam.on{border-color:var(--mint);color:var(--mint)}
-.sheet{position:fixed;inset:auto 0 0 0;z-index:6;max-height:72vh;display:flex;flex-direction:column;background:rgba(8,13,23,.94);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translateY(105%);transition:transform .28s ease}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:6;max-height:72vh;display:flex;flex-direction:column;background:rgba(14,11,8,.95);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translateY(105%);transition:transform .28s ease}
 .sheet.open{transform:none}
 .sheet h2{margin:0 0 10px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
 .sheet h2 button{border:0;background:none;color:var(--muted);font-size:24px;cursor:pointer;width:44px;height:44px}
 .items{overflow-y:auto;display:grid;gap:8px}
-.item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(119,243,207,.04)}
+.item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(var(--acc-rgb),.04)}
 .item span{flex:1}.item b{color:var(--mint);font-weight:700}
 .pic{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#0d1a26;display:grid;place-items:center}.pic img,.pic svg{width:100%;height:100%;object-fit:cover}
 .item .info{flex:1;display:flex;flex-direction:column;gap:2px}
 .cam.voice{top:calc(40px + env(safe-area-inset-top))}
 .cam.camera{top:calc(82px + env(safe-area-inset-top))}
-#voicePick{position:fixed;top:calc(124px + env(safe-area-inset-top));right:14px;z-index:5;max-width:210px;height:36px;border-radius:999px;border:1px solid var(--line);background:rgba(10,16,28,.85);color:var(--ink);font:inherit;font-size:12px;padding:0 10px}
-.qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(10,16,28,.8);color:var(--ink);font-size:18px;cursor:pointer}
+#voicePick{position:fixed;top:calc(124px + env(safe-area-inset-top));right:14px;z-index:5;max-width:210px;height:36px;border-radius:999px;border:1px solid var(--line);background:rgba(20,16,12,.88);color:var(--ink);font:inherit;font-size:12px;padding:0 10px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(20,16,12,.85);color:var(--ink);font-size:18px;cursor:pointer}
 .qty i{font-style:normal;min-width:16px;text-align:center}
 .total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
-.total button{border:0;border-radius:13px;background:var(--mint);color:#052118;font:inherit;font-weight:800;padding:12px 16px;cursor:pointer}
+.total button{border:0;border-radius:13px;background:var(--mint);color:var(--on-acc);font:inherit;font-weight:800;padding:12px 16px;cursor:pointer}
 .total button:disabled{opacity:.4}
-#orderBar{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--mint);border-radius:14px;background:rgba(119,243,207,.1);font-size:14px;cursor:pointer;animation:in .25s ease both}
+#orderBar{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--mint);border-radius:14px;background:rgba(var(--acc-rgb),.1);font-size:14px;cursor:pointer;animation:in .25s ease both}
 #orderBar[hidden]{display:none}#orderBar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#orderBar b{color:var(--mint)}
 #tapHint{position:fixed;left:0;right:0;top:calc(50% - 20px);text-align:center;z-index:7;pointer-events:none;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);animation:blinkhint 1.6s infinite}
 @keyframes blinkhint{50%{opacity:.35}}
@@ -111,6 +111,8 @@ window.BUSINESS = {
   schedule: { sun: null, mon: "10:00-21:00", tue: "10:00-21:00", wed: "10:00-21:00", thu: "10:00-21:00", fri: "10:00-22:00", sat: "10:00-22:00" },
   timezone: "America/Chicago",
   // How the Natural voice (your Render site) sounds. accent examples: "Mexican-American", "Texas Southern", "British", "" for neutral
+  // Brand colors for the eye and the page (each client can have their own)
+  theme: {accent: "#f5b945", accent2: "#ff6a3d", deep: "#5a3208", bg: "#07060a", nebula: "#3a1f06"},
   voice: { style: "warm, relaxed and friendly, like a real person at the window", accent: "" },
   phone: "(000) 000-0000",
   payment: "Cash, card (no fee), Zelle",
@@ -133,6 +135,13 @@ window.BUSINESS = {
   kids: "Kids love the cheese quesadilla; we can make it smaller for $6."
 };
 /* =========================================================================== */
+(() => {
+  const t = window.BUSINESS.theme || {}, r = document.documentElement.style;
+  const rgb = h => { const n = parseInt(String(h).slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  if (t.accent) { r.setProperty('--mint', t.accent); r.setProperty('--acc-rgb', rgb(t.accent).join(',')); }
+  if (t.bg) { r.setProperty('--bg', t.bg); document.querySelector('meta[name=theme-color]').content = t.bg; }
+  if (t.accent) { const [a, b, c] = rgb(t.accent); r.setProperty('--on-acc', (a * .3 + b * .59 + c * .11) > 150 ? '#140d02' : '#ffffff'); }
+})();
 </script>
 
 <script type="importmap">
@@ -148,6 +157,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const B = window.BUSINESS;
 const $ = id => document.getElementById(id);
+const TH = Object.assign({ accent: '#77f3cf', accent2: '#7a5cf2', deep: '#085a5c', bg: '#04070d', nebula: '#0d4a46' }, B.theme || {});
+const C = k => new THREE.Color(TH[k]);
+const V3 = k => { const c = C(k); return new THREE.Vector3(c.r, c.g, c.b); };
 $('bizName').textContent = B.name;
 
 /* ---------- 3D scene ---------- */
@@ -156,7 +168,7 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); // capped for low-RAM phones and Chromebooks
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x04070d);
+scene.background = C('bg');
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.12;
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
@@ -171,22 +183,22 @@ for (const [count, spread, size] of [[500, 60, 0.07], [280, 35, 0.1], [100, 20, 
     p.set([r * s * Math.cos(t), r * u, -Math.abs(r * s * Math.sin(t)) - 4], i * 3);
   }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-  stars.add(new THREE.Points(g, new THREE.PointsMaterial({ size, color: 0xbfe9ff, transparent: true, opacity: 0.8, depthWrite: false })));
+  stars.add(new THREE.Points(g, new THREE.PointsMaterial({ size, color: new THREE.Color(TH.accent).lerp(new THREE.Color('#ffffff'), 0.75), transparent: true, opacity: 0.8, depthWrite: false })));
 }
 scene.add(stars);
 
 // Nebula glow behind the eye
 const nebula = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShaderMaterial({
   transparent: true, depthWrite: false,
-  uniforms: { uTime: { value: 0 } },
+  uniforms: { uTime: { value: 0 }, uNeb: { value: V3('nebula') }, uBg: { value: V3('bg') } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `varying vec2 vUv; uniform float uTime;
+  fragmentShader: `varying vec2 vUv; uniform float uTime; uniform vec3 uNeb, uBg;
     float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
     float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
     void main(){ vec2 p=vUv-.5; float d=length(p);
       float f=fbm(p*4.+vec2(uTime*.02,-uTime*.015));
-      vec3 c=mix(vec3(.02,.12,.18),vec3(.1,.45,.42),f)*smoothstep(.5,.05,d)*.55;
+      vec3 c=mix(uBg*1.5,uNeb*1.6,f)*smoothstep(.5,.05,d)*.6;
       gl_FragColor=vec4(c, smoothstep(.5,.1,d)*.9); }`
 }));
 nebula.position.z = -9;
@@ -201,22 +213,22 @@ const R = 1;
 const envTex = scene.environment;
 const sclera = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), new THREE.MeshPhysicalMaterial({
   color: 0x03070c, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03,
-  envMap: envTex, envMapIntensity: 0.22, sheen: 0.25, sheenColor: new THREE.Color(0x1d6a66)
+  envMap: envTex, envMapIntensity: 0.22, sheen: 0.25, sheenColor: C('deep')
 }));
 eye.add(sclera);
 
 // Iris: original "SkillGap aperture" design — fibers, rings and a six-blade shutter
 const IRIS_R = 0.52;
 const irisMat = new THREE.ShaderMaterial({
-  uniforms: { uTime: { value: 0 }, uSpin: { value: 0 }, uPupil: { value: 0.26 }, uGlow: { value: 1 }, uWarm: { value: 0 } },
+  uniforms: { uTime: { value: 0 }, uSpin: { value: 0 }, uPupil: { value: 0.26 }, uGlow: { value: 1 }, uWarm: { value: 0 }, uAcc: { value: V3('accent') }, uAcc2: { value: V3('accent2') }, uDeep: { value: V3('deep') } },
   vertexShader: `varying vec2 vP; void main(){ vP=vec2(position.x,-position.z)/${IRIS_R.toFixed(3)}; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `varying vec2 vP; uniform float uTime,uSpin,uPupil,uGlow,uWarm;
+  fragmentShader: `varying vec2 vP; uniform float uTime,uSpin,uPupil,uGlow,uWarm; uniform vec3 uAcc,uAcc2,uDeep;
     #define PI 3.14159265
     float h(float x){return fract(sin(x*91.3)*47453.1);}
     void main(){
       vec2 p=vP; float r=min(length(p),1.);
       float a=atan(p.y,p.x);
-      vec3 mint=vec3(.47,.95,.81), deep=vec3(.03,.32,.36), violet=vec3(.45,.36,.95);
+      vec3 mint=uAcc, deep=uDeep, violet=uAcc2;
       // radial fibers
       float fib=0.; for(int i=0;i<3;i++){ float k=float(i)*37.+11.; fib+=.33*smoothstep(.55,1.,sin(a*k+h(k)*6.+r*3.));}
       vec3 col=mix(deep,mint,.15+.6*fib*smoothstep(uPupil,1.,r));
@@ -236,7 +248,7 @@ const irisMat = new THREE.ShaderMaterial({
       float pu=smoothstep(uPupil+.015,uPupil-.015,r);
       col=mix(col,vec3(0.),pu);
       col+=mint*.45*smoothstep(.04,0.,abs(r-uPupil))*uGlow;
-      col=mix(col,col*vec3(1.35,1.1,.62)+vec3(.05,.03,0.),uWarm);
+      col=mix(col,col*1.15+uAcc2*.22,uWarm);                  // smile: warms toward the second brand color
       gl_FragColor=vec4(col*(.42+.18*uGlow),1.);
     }`
 });
@@ -250,7 +262,7 @@ eye.add(iris);
 const RC = 0.6, corneaTheta = Math.asin(IRIS_R / RC);
 const cornea = new THREE.Mesh(
   new THREE.SphereGeometry(RC, 96, 40, 0, Math.PI * 2, 0, corneaTheta),
-  new THREE.MeshPhysicalMaterial({ color: 0x9fe8da, roughness: 0, metalness: 0, clearcoat: 1, clearcoatRoughness: 0,
+  new THREE.MeshPhysicalMaterial({ color: new THREE.Color(TH.accent).lerp(new THREE.Color('#ffffff'), 0.5), roughness: 0, metalness: 0, clearcoat: 1, clearcoatRoughness: 0,
     envMap: envTex, envMapIntensity: 1.2, transparent: true, opacity: 0.07, depthWrite: false, specularIntensity: 1 })
 );
 cornea.rotation.x = Math.PI / 2;
@@ -288,13 +300,13 @@ const reflect = new THREE.Group(); reflect.add(reflectShell, reflectCornea); ref
 eye.add(reflect);
 
 // Halo ring behind the eye
-const halo = new THREE.Mesh(new THREE.RingGeometry(1.25, 1.27, 96), new THREE.MeshBasicMaterial({ color: 0x77f3cf, transparent: true, opacity: 0.35 }));
+const halo = new THREE.Mesh(new THREE.RingGeometry(1.25, 1.27, 96), new THREE.MeshBasicMaterial({ color: C('accent'), transparent: true, opacity: 0.35 }));
 halo.position.z = -0.2; scene.add(halo);
 
 // Voice waves: rings that ripple out from the pupil on each syllable, so the sound "comes from" the eye
 const waves = [];
 for (let i = 0; i < 4; i++) {
-  const w = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.508, 72), new THREE.MeshBasicMaterial({ color: 0x77f3cf, transparent: true, opacity: 0, depthWrite: false }));
+  const w = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.508, 72), new THREE.MeshBasicMaterial({ color: C('accent'), transparent: true, opacity: 0, depthWrite: false }));
   w.userData.life = 1; w.renderOrder = 3; scene.add(w); waves.push(w);
 }
 let lastWave = 0;
@@ -306,7 +318,7 @@ function emitWave(strength) {
 
 scene.add(new THREE.AmbientLight(0x88aacc, 0.4));
 const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(2, 3, 4); scene.add(key);
-const rim = new THREE.PointLight(0x77f3cf, 3, 8); rim.position.set(-2, -1, 1.5); scene.add(rim);
+const rim = new THREE.PointLight(C('accent'), 3, 8); rim.position.set(-2, -1, 1.5); scene.add(rim);
 
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType }));  // 4x anti-aliasing: smooth edges and highlights
 composer.addPass(new RenderPass(scene, camera));
