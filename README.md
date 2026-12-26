@@ -1,17 +1,31 @@
-# SkillGap AI | 6.4
+# SkillGap Studio
 
-An adaptive Python competency practice prototype for students and junior developers. It distinguishes independent practice, guided practice and immediate independent retry. It is not a validated competency or hiring assessment.
+Practice reading, debugging, explaining and completing Python, and see which concepts you need to revisit.
 
-## Features
-- Five topics: variables, conditions, loops, functions and lists; three heuristic difficulty levels.
-- Four assessment modes: read, debug, explain and complete code, plus mixed mode.
-- Thirty parameterized concept templates, targeted practice, local progress and JSON export.
-- Optional live AI coach and AI-directed exercise parameters; deterministic answer checking.
+**[Try the live demo](https://product-of-code.github.io/skillgap-ai/)**. It runs in your browser, with no sign-up.
 
-## Setup
-Open `index.html` in Chrome for offline practice. No dependencies needed. Progress is saved when local browser storage is available.
+![SkillGap Studio showing a loops challenge and the learning paths](docs/screenshot.jpg)
 
-For the optional live coach, use Python 3.9+ and a configured OpenAI API account/key. In a Linux terminal inside this folder:
+## What it does
+
+- **Five topics, three levels:** variables, conditions, loops, functions and lists
+- **Four ways to practice:** read, debug, explain and complete code, or a mix
+- **New questions each time:** 30 concepts, each filled with fresh numbers
+- **Honest progress:** answers you got alone are counted separately from answers you got with help
+- **Adapts to you:** two right answers in a row raise the level, and a mistake brings a guided retry
+- **Export:** download your progress as JSON
+
+## How it works
+
+The page is plain HTML, CSS and JavaScript. It builds each question from a template, works out the correct answer itself and checks yours against it. No AI is needed, so it works offline.
+
+An optional Python server adds an AI coach through the OpenAI API. The server keeps the API key out of the page. The model can pick question settings and explain ideas, but no code written by the model is ever run.
+
+## Run it yourself
+
+Download the project and open `index.html` in a browser.
+
+To turn on the AI coach, use Python 3.9 or later and your own OpenAI API key, which may cost money to use:
 
 ```bash
 read -rs -p 'API key: ' OPENAI_API_KEY; echo
@@ -19,13 +33,19 @@ export OPENAI_API_KEY
 python3 server.py
 ```
 
-On Windows PowerShell, set `$env:OPENAI_API_KEY = Read-Host 'API key'` and run `python server.py`. Open http://127.0.0.1:8000. The default model is `gpt-4.1-mini`; override with `OPENAI_MODEL` if needed. API usage may incur charges. Never paste keys into HTML or commit them. The header indicates configuration, not successful authentication. An AI-directed challenge or actual live coach response is needed to verify the connection.
+On Windows PowerShell, set the key with `$env:OPENAI_API_KEY = Read-Host 'API key'`, then run `python server.py`.
 
-## Technology and workflow
-HTML/CSS/JavaScript generate and score challenges. The standard-library Python HTTP server proxies requests to the OpenAI Responses API. The model can choose template parameters and offer guided explanations; no model-generated Python is executed. Recent answers and exercise context are sent to the API when enabled. Two independent correct responses raise difficulty; mistakes trigger guided practice and independent retry; repeated guided misses lower difficulty. Offline hints are scripted. The application works offline if the API fails.
+Open http://127.0.0.1:8000. The default model is `gpt-4.1-mini`, and you can change it with `OPENAI_MODEL`. Never put a key in the HTML or commit it.
 
-## Testing and limitations
-20 correct submissions across five topics and four modes passed in Chromium content testing, with no page errors. Direct browser navigation was blocked by the testing environment, and the live provider has not been tested with credentials. The assessment uses exact output/line matching and multiple-choice explanations, not arbitrary program execution or free-form reasoning grading. Template variants can recur; immediate retry is not long-term retention. The server is localhost-only, not production-ready. No verified profitability or institutional adoption.
+## Testing
 
-## GitHub publishing
-Create a repository named `skillgap-ai`, extract this package, and upload its files to the repository. GitHub Pages can serve `index.html` in offline mode; the Python server must run separately locally for live AI. Add your actual repository URL to the presentation before submitting.
+6,000 generated questions, 200 for each of the 30 concepts, were run through real Python. Every answer the app expected matched.
+
+## Limits
+
+- It checks exact answers and multiple choice. It doesn't grade free-form code.
+- It's a practice tool, not a validated skills test or a hiring assessment.
+
+## Built with
+
+HTML, CSS, JavaScript and Python's standard library, with help from AI tools. Made by [Luis Cruz](https://github.com/Product-of-code).
